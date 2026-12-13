@@ -12,19 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "open-question",
-      "state": "preparing",
-      "target_digest": "03d460a57a1007959458309e7405fd3338d740ce1b55c11f6c12d542338c8827",
-      "source": {
-        "revision": "bd67b4ce76411e005762dcee07ea206f710dd679",
-        "path": "README.md",
-        "sha256": "2a122e1845303295dba91e2957d95c17c277d41134e281ecddc568f68f966688",
-        "authors": [
-          "Paul Erdős",
-          "Ronald L. Graham"
-        ],
-        "locator": "1980 monograph, §9, printed p. 81, the standalone question on the root growth of the iterated sum of divisors. The 1990 restatement is statement (iii), printed p. 169.",
-        "prior_credit": "Erdős and Graham posed the question in the 1980 monograph. Erdős, Granville, Pomerance and Spiro explicitly stated the starting domain in 1990. Cohen and te Riele supplied finite computational evidence in 1996. The Formal Conjectures Authors supplied a Lean statement."
-      },
       "reading": {
         "en": {
           "statement": "Let $\\sigma(m)=\\sum_{d\\mid m}d$ be the sum of the positive divisors of $m$. Starting at $n$, let $\\sigma_1(n)=\\sigma(n)$ and $\\sigma_k(n)=\\sigma(\\sigma_{k-1}(n))$ for $k\\ge 2$.\n\nFor every integer $n\\ge 2$, is it true that\n$$\\lim_{k\\to\\infty}\\bigl(\\sigma_k(n)\\bigr)^{1/k}=+\\infty?$$",
@@ -36,7 +23,44 @@
           "title": "约数和迭代的增长速度（Erdős 第 410 题）",
           "value": "这道题问从每个大于一的整数出发，反复取正约数之和所得的轨道，是否最终超过每一种固定底数的指数增长率。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "1 是 σ 的固定点，正次根恒为 1。Lean 包含 k=0 这个附加初值，正索引在自然数 atTop 中形成尾段，因此极限与否证条件均保持一致。",
+        "correspondence": {
+          "conclusion": "对每个固定起点，实数 k 次根趋向正无穷，等价于每个指定指数底数 B>1 对应的 B^k 最终被整条尾段超过。",
+          "correspondence": "两种语言的冻结题面和假设逐项对应同一自然数迭代、实数根和双 atTop 极限。自然数到实数的强制转换出现在每个迭代值求出以后，分母另作实数转换。",
+          "definitions": "σ(m) 是 m 的正约数和。正次数迭代从 σ₁(n)=σ(n) 开始，k≥2 时在 σₖ₋₁(n) 上再用一次 σ。Mathlib 的约数幂和取指数 1，函数迭代次数取 k。",
+          "hypotheses": "n 逐个取所有整数 n≥2，k 取正整数。Lean 使用满足 1<n 的自然数起点，并在趋向无穷的自然数索引上求极限。",
+          "reviewer": "site-review-IkF5BLw--endvJYlazZPjUMN1UKjE_42-Wd9uGzOZUQ",
+          "scope": "本次覆盖 1980 年第 81 页的单独根极限问句及其 1990 年 (iii) 重述。同页其他迭代与 1990 年 (i)、(ii)、(iv)–(vi) 各有独立结论。",
+          "source_statement": "1980 年专著第 9 节印本第 81 页直接问 σₖ(n) 的 1/k 次幂是否趋于无穷。1990 年 Analytic Number Theory 印本第 169 页 (iii) 明写 “for every n > 1”。"
+        },
+        "dependencies": "固定 Mathlib 源码给出 sigma、Nat.iterate 和实幂与滤子语义所需的标准定义。固定 Formal Conjectures 命题用于比对表达，冻结稿按服务端 proposition 模式加上 import Mathlib 与闭合 Prop 定义。",
+        "domains": "轨道及步数用自然数。n≥2 的整数域与 Lean 的 1<n 自然数域对应。根和阈值位于实数域。",
+        "evidence": {
+          "audit_sha256": "d6f0517febc65363da1db6213717b2056d41a702c72b8e8a3d9701fb7ace4752",
+          "owner_pull_request": 1,
+          "proposal_sha256": "f3dd409b3d724b5896e3d8edfede991cbaffe93b9086a33dda2b03756311dace"
+        },
+        "nonvacuity": "起点 2 合法，初始轨道是 2、3、4、7。由于 m≥2 时 σ(m)≥m+1，对每个合法起点都可无限迭代。实际研究要求是任意指数底数最终被超过。",
+        "preparer": "site-publication-bd67b4ce76411e005762dcee07ea206f710dd679",
+        "reviewer": "site-review-IkF5BLw--endvJYlazZPjUMN1UKjE_42-Wd9uGzOZUQ",
+        "source_sha256": "2a122e1845303295dba91e2957d95c17c277d41134e281ecddc568f68f966688",
+        "target_digest": "03d460a57a1007959458309e7405fd3338d740ce1b55c11f6c12d542338c8827"
+      },
+      "source": {
+        "authors": [
+          "Paul Erdős",
+          "Ronald L. Graham"
+        ],
+        "locator": "1980 monograph, §9, printed p. 81, the standalone question on the root growth of the iterated sum of divisors. The 1990 restatement is statement (iii), printed p. 169.",
+        "path": "README.md",
+        "prior_credit": "Erdős and Graham posed the question in the 1980 monograph. Erdős, Granville, Pomerance and Spiro explicitly stated the starting domain in 1990. Cohen and te Riele supplied finite computational evidence in 1996. The Formal Conjectures Authors supplied a Lean statement.",
+        "revision": "bd67b4ce76411e005762dcee07ea206f710dd679",
+        "sha256": "2a122e1845303295dba91e2957d95c17c277d41134e281ecddc568f68f966688"
+      },
+      "state": "ready",
+      "target_digest": "03d460a57a1007959458309e7405fd3338d740ce1b55c11f6c12d542338c8827"
     }
   }
 }
