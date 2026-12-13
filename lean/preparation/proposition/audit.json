@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "σ(1)=1，所以起点 1 会形成常值轨道。起点下界也保证原文无需为零定义正约数和。",
+      "clause": "divisor-sum",
+      "conclusion": "一次运算返回下一个自然数 σ(m)。整个轨道都以完整约数和作为更新规则，首尾约数都贡献数值。",
+      "definitions": "Mathlib 的 sigma_one_apply 把参数为 1 的 sigma 展开为 ∑ d ∈ m.divisors, d，即把每个正约数按一次幂相加。",
+      "dependencies": "正式陈述复用 Mathlib 的 ArithmeticFunction.sigma。固定的 Misc.lean 第 143–144 行定义约数幂和，第 169 行给出指数取 1 的化简。",
+      "hypotheses": "起点 n ≥ 2。若当前项 m ≥ 2，互异的约数 1 和 m 都参与求和，因此 σ(m) ≥ m+1，后续项仍在同一定义域。",
+      "nonvacuity": "在最小合法起点 m=2 时，求和包含 1 和 2，得到 σ(2)=3，因而下一项具体可算。",
+      "quantifiers": "每次迭代都对当前的正整数 m 使用同一个有限求和规则，求和指标 d 遍历 m 的全部正约数。",
+      "scope_and_credit": "1990 年重述在第 169 页开头指定使用完整约数和。1980 年第 81 页将这个纯 σ 迭代另作一段提问。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Lean 在 k=0 时使用恒等迭代，和 1996 年论文引言定义的 σ₀(n)=n 一致。任何有限前缀都可从自然数 atTop 的尾段略去。",
+      "clause": "iteration",
+      "conclusion": "自然数表达式给出第 k 次更新后的值 σₖ(n)，因此后面的根使用下标 k 对应的轨道项。",
+      "definitions": "函数迭代记号 f^[k] n 表示 k 次复合并作用于 n。由 f^[1] n=f(n) 和 f^[k+1] n=f(f^[k] n) 得到原文递推。",
+      "dependencies": "固定 Mathlib 的 Logic/Function/Iterate.lean 把 f^[k] 定义为 Nat.iterate，iterate_zero_apply 和 iterate_succ_apply' 给出初值和所需的递推方向。",
+      "hypotheses": "第一个正索引是 1，递推从 k=2 开始。上一项仍是大于一的整数，足以作为下一次 σ 的输入。",
+      "nonvacuity": "从 n=2 开始，正索引的前两项是 σ₁(2)=3 和 σ₂(2)=4，再下一项是 σ₃(2)=7。",
+      "quantifiers": "先固定合法的起点 n。每个正整数 k 只计同一条轨道上从 n 出发连续执行 σ 的次数。",
+      "scope_and_credit": "Erdős 与 Graham 在 1980 年第 81 页明确给出 σ₁ 和 k≥2 的递推。1990 年第 169 页使用相同的 k 重迭代。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "最小合法起点是 2。1 的所有正次根都等于 1，把这个固定点纳入会使问题成为另一个立即可否证的全称命题。",
+      "clause": "starting-domain",
+      "conclusion": "该蕴涵要求所有符合起点条件的轨道分别满足根极限。否证可取一个合法起点并证明它的根极限不趋于正无穷。",
+      "definitions": "Lean 的自然数条件 1 < n 与题面整数条件 n≥2 逐值对应，满足后者的每个整数都有唯一的自然数表示。",
+      "dependencies": "从 1990 年第 169 页 (iii) 的 “for every n > 1” 取得全称范围，Lean 再用自然数的离散次序直接表达该不等式。",
+      "hypotheses": "唯一的起点条件是大于一。合数与素数、奇数与偶数都进入全称范围，题面未增添整除或因子分解条件。",
+      "nonvacuity": "n=2 满足 1<n，而且 n=3、4 也分别提供奇数和合数的合法起点，起点集合无限。",
+      "quantifiers": "全称量词覆盖每个 n≥2 的整数。选定 n 后才检验其整条轨道，收敛阈值所需的尾段起点可以随 n 改变。",
+      "scope_and_credit": "1980 年原句未写明起点量词。Paul Erdős、Andrew Granville、Carl Pomerance 与 Claudia Spiro 在 1990 年重述中明确写出完整起点范围。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "k=1 时根等于 σ(n)。文本只取正索引，所以实数运算在 k=0 的总化取值不参与数学极限。",
+      "clause": "real-root",
+      "conclusion": "实幂返回正实数 σₖ(n) 的 k 次方根，正是待比较的序列项。实数强制转换保留了轨道值的大小。",
+      "definitions": "约数和及其复合先在自然数内求值。把结果与 k 分别转为实数后，用实数除法得到 1/k 并求实幂。",
+      "dependencies": "令第 j 步的增长因子为 σⱼ(n)/σⱼ₋₁(n)，这些因子的几何平均为 (σₖ(n)/n)^(1/k)。两种根量相差的因子 n^(1/k) 趋于 1，原文选用未经起点归一化的实根。",
+      "hypotheses": "当 k≥1 时，分母 k 的实数值严格为正。轨道值始终大于一，所以每个有意义的根都是严格为正的实数。",
+      "nonvacuity": "取 n=2、k=2 时，轨道值是 4，实数幂 4^(1/2) 等于 2。这也检验了分数指数须采用实数除法。",
+      "quantifiers": "对固定 n 和每个正整数 k，从第 k 项取同阶的 k 次方根。幂指数随 k 改变，与该项的迭代次数一致。",
+      "scope_and_credit": "1980 年原问和 1990 年 (iii) 都用 σₖ(n) 的 1/k 次幂评估整段迭代的增长，1996 年表 4 也分别记录根与相邻项比值。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "无穷多次越过某个阈值仍可能在任意晚时跌回。否证需要某个合法 n 和某个有限阈值，使任意尾段都出现根不超过该阈值的索引。",
+      "clause": "divergence",
+      "conclusion": "对任意固定实数底数 B>1，最终 σₖ(n)>B^k，可用大于 B 的根阈值得出。相反，若所有 B 都最终被超过，根便趋向正无穷。",
+      "definitions": "输入 atTop 是自然数索引的尾段滤子，输出 atTop 是实数上半直线生成的滤子。Tendsto 要求每个输出上尾在足够大的输入处一直成立。",
+      "dependencies": "此处只需自然数尾段、实数大小关系、已定义的根序列和 Tendsto 的滤子语义。两端的 atTop 由 ℕ → ℝ 的函数类型决定。",
+      "hypotheses": "这里固定同一个合法 n 并让 k 整数递增。因轨道值为正，取任意实数阈值等价于只取大于一的阈值。",
+      "nonvacuity": "例如轨道值仅按 2^k 增长时，根恒为 2，无法通过阈值 3。这说明轨道值无界本身不足以满足 (iii)。",
+      "quantifiers": "对每个 n≥2 和每个实数阈值 A，都要存在 K≥1，使所有整数 k≥K 的根至少为 A。K 可以同时依赖 n 和 A。",
+      "scope_and_credit": "完整结论来自 Erdős 与 Graham 的单独根极限问句以及 1990 年的 (iii)。1996 年表 4 对若干轨道的有限项给出数值支持。",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "f3dd409b3d724b5896e3d8edfede991cbaffe93b9086a33dda2b03756311dace",
+  "repository": "lean4human/L4H-20261213-085841-6763-ErdosIteratedDivisorSumSuperexponentialGrowth",
+  "reviewer_operation": "site-review-IkF5BLw--endvJYlazZPjUMN1UKjE_42-Wd9uGzOZUQ",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "1980 年原题由 Paul Erdős 与 Ronald L. Graham 署名的《Old and new problems and results in combinatorial number theory》第 9 节提出。印本第 81 页对应 PDF 第 77 页，独立段落定义 σ₁ 和递推并问 k 次根是否趋于无穷。原问未明写对 n 的量词，1990 年 Erdős、Granville、Pomerance、Spiro 的论文第 169 页 (iii) 明写每个 n>1，且 (vi) 后原文写 “We can neither prove nor disprove any of these statements.” 前后文分别涉及 σ(n)−1 的迭代、n+φ(n) 的迭代以及约数和轨道相交，1990 年 (i) 和 (ii) 另问相邻项比值。(iii) 的完整数学内容是逐起点的根极限。 https://mathweb.ucsd.edu/~ronspubs/80_11_number_theory.pdf#page=77 https://math.dartmouth.edu/~carlp/iterate.pdf#page=6\n\n同版管理详情四条引文分别承担原始提问及历史归功、明确量词的重述、有限数值证据和形式化陈述。1980 年是已核对的来源年份。Cohen 与 te Riele 1996 年第 92 页重述 (iii)，第 98–99 页和表 4 给出有限计算。例如 n=2 在第 146 项和第 263 项所得根约为 4.8927 和 5.7938。固定 Formal Conjectures 声明在第 43–45 行，带 research open 分类和 sorry，固定文件的 Git blob 是 d62f0278e239e74a740431a830f0ad6a85877d85。原始引文的 origin 和 open-question 登记与此一致。四条当前引文都适合保留为空的解答角色。 https://ir.cwi.nl/pub/10355/10355D.pdf#page=8 https://github.com/google-deepmind/formal-conjectures/blob/9bc65daced6ad17f08f3fada894af359ce75c38b/FormalConjectures/ErdosProblems/410.lean#L42-L45\n\n截至 2026 年 12 月 13 日所核资料，Erdős Problems #410 列出零项证明说明和零项证明主张，讨论页两条留言涉及起点 1 和 n=2 的询问。Erdős 1967 年论文首先讨论 Schinzel 的固定迭代深度、起点趋于无穷的下极限。Zeraoulia Rafik 2025 年 v1 的猜想 1.1 及数值研究同样关注固定深度 q 的 σ_q(n)/n 随 n 的变化。Aimin Guo 的 arXiv:2608.19972v2 定理 1.1–1.3 处理含 φ、ψ 的复合与例外集合，推论 1.1 处理固定深度的 ψ 迭代。Ritesh Dwivedi 与 Rohit Yadav 的 arXiv:2506.01830v3 研究奇数取 σ、偶数减半的映射 R，定理 3.7 研究其诱导奇数映射 T 的一步收缩。这些结果的变量、量词或映射与固定 n 的纯 σ 轨道极限有区别。现有核读范围内未发现 (iii) 的完整证明或反例。 https://www.erdosproblems.com/410 https://www.erdosproblems.com/forum/discuss/410 https://doi.org/10.4064/cm-17-2-195-202 https://doi.org/10.21203/rs.3.rs-7377221/v1 https://arxiv.org/abs/2608.19972v2 https://arxiv.org/abs/2506.01830v3\n\n冻结 README 的题名、来源说明、题面和假设与 revision 3 的管理译文对应。用指定 KaTeX 0.19.1 严格渲染了实际冻结稿的两种语言，每种题面 8 处、假设 3 处，全部通过。冻结 Target.lean 的 SHA-256 与审核坐标一致，去掉 proposition 包装后正文与管理详情的 Lean 输入逐字相同。静态核对同时使用了固定 Mathlib 中 sigma_one_apply 与 iterate_succ_apply' 的等式。Lean elaboration 和题仓 CI 待官方回执。 https://github.com/leanprover-community/mathlib4/blob/0df444a360eaa60ab8c11dca51a86af692955474/Mathlib/NumberTheory/ArithmeticFunction/Misc.lean#L142-L169 https://github.com/leanprover-community/mathlib4/blob/0df444a360eaa60ab8c11dca51a86af692955474/Mathlib/Logic/Function/Iterate.lean#L174",
+  "source_digest": "2a122e1845303295dba91e2957d95c17c277d41134e281ecddc568f68f966688",
+  "target_id": "proposition"
+}

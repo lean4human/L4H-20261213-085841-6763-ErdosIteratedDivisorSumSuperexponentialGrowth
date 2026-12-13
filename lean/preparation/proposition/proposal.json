@@ -1,0 +1,100 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $\\sigma(m)=\\sum_{d\\mid m}d$ be the sum of the positive divisors of $m$.",
+      "id": "divisor-sum",
+      "lean_fragment": "ArithmeticFunction.sigma 1",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "从 $n$ 出发，令 $\\sigma_1(n)=\\sigma(n)$，并在 $k\\ge 2$ 时令 $\\sigma_k(n)=\\sigma(\\sigma_{k-1}(n))$。",
+      "id": "iteration",
+      "lean_fragment": "(ArithmeticFunction.sigma 1)^[k] n",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The starting value $n$ is an integer with $n\\ge 2$.",
+      "id": "starting-domain",
+      "lean_fragment": "∀ n : ℕ, 1 < n →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "迭代次数 $k$ 取正整数，根在实数中取值。",
+      "id": "real-root",
+      "lean_fragment": "(((ArithmeticFunction.sigma 1)^[k] n : ℕ) : ℝ) ^ (1 / (k : ℝ))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For every integer $n\\ge 2$, is it true that\n$$\\lim_{k\\to\\infty}\\bigl(\\sigma_k(n)\\bigr)^{1/k}=+\\infty?$$",
+      "id": "divergence",
+      "lean_fragment": "Filter.Tendsto\n    (fun k : ℕ => (((ArithmeticFunction.sigma 1)^[k] n : ℕ) : ℝ) ^ (1 / (k : ℝ)))\n    Filter.atTop Filter.atTop",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-bd67b4ce76411e005762dcee07ea206f710dd679",
+  "reading": {
+    "en": {
+      "contribution": "The Lean4Human target expresses the full question as one Lean proposition. It combines the sum of positive divisors, repeated application at a fixed starting integer, and the divergence of the real kth roots to positive infinity.",
+      "credit": "Paul Erdős and Ronald L. Graham posed the question in 1980. Paul Erdős, Andrew Granville, Carl Pomerance, and Claudia Spiro made the starting domain explicit in 1990. Graeme L. Cohen and Herman J. J. te Riele provided finite computational evidence in 1996. The Formal Conjectures Authors contributed a Lean statement.",
+      "motivation": "Taking the kth root measures the compounded growth along a divisor-sum orbit. The question asks whether an orbit starting at any integer greater than one eventually exceeds every prescribed exponential rate.",
+      "statement": "Let $\\sigma(m)=\\sum_{d\\mid m}d$ be the sum of the positive divisors of $m$. Starting at $n$, let $\\sigma_1(n)=\\sigma(n)$ and $\\sigma_k(n)=\\sigma(\\sigma_{k-1}(n))$ for $k\\ge 2$.\n\nFor every integer $n\\ge 2$, is it true that\n$$\\lim_{k\\to\\infty}\\bigl(\\sigma_k(n)\\bigr)^{1/k}=+\\infty?$$",
+      "title": "Erdős Problem 410 on the growth of iterated divisor sums"
+    },
+    "zh": {
+      "contribution": "Lean4Human 将完整问题写成一个 Lean 命题，其中明确给出正约数和、固定起点后的反复迭代，以及实数 k 次方根趋向正无穷的极限。",
+      "credit": "Paul Erdős 与 Ronald L. Graham 于 1980 年提出问题。Paul Erdős、Andrew Granville、Carl Pomerance 与 Claudia Spiro 于 1990 年重述时明确给出起点范围。Graeme L. Cohen 与 Herman J. J. te Riele 于 1996 年提供有限计算证据。Formal Conjectures 的作者提供了 Lean 命题陈述。",
+      "motivation": "取第 k 项的 k 次方根，可以衡量反复求约数和的轨道在前 k 步中的复合增长率。这道题问每条从大于一的整数出发的轨道，是否最终超过任意给定的指数增长率。",
+      "statement": "设 $\\sigma(m)=\\sum_{d\\mid m}d$ 为 $m$ 的所有正约数之和。从 $n$ 出发，令 $\\sigma_1(n)=\\sigma(n)$，并在 $k\\ge 2$ 时令 $\\sigma_k(n)=\\sigma(\\sigma_{k-1}(n))$。\n\n对每个整数 $n\\ge 2$，是否都有\n$$\\lim_{k\\to\\infty}\\bigl(\\sigma_k(n)\\bigr)^{1/k}=+\\infty?$$",
+      "title": "约数和迭代的增长速度（Erdős 第 410 题）"
+    }
+  },
+  "repository": "lean4human/L4H-20261213-085841-6763-ErdosIteratedDivisorSumSuperexponentialGrowth",
+  "review_scope": {
+    "boundary_cases": "1 是 σ 的固定点，正次根恒为 1。Lean 包含 k=0 这个附加初值，正索引在自然数 atTop 中形成尾段，因此极限与否证条件均保持一致。",
+    "correspondence": {
+      "conclusion": "对每个固定起点，实数 k 次根趋向正无穷，等价于每个指定指数底数 B>1 对应的 B^k 最终被整条尾段超过。",
+      "correspondence": "两种语言的冻结题面和假设逐项对应同一自然数迭代、实数根和双 atTop 极限。自然数到实数的强制转换出现在每个迭代值求出以后，分母另作实数转换。",
+      "definitions": "σ(m) 是 m 的正约数和。正次数迭代从 σ₁(n)=σ(n) 开始，k≥2 时在 σₖ₋₁(n) 上再用一次 σ。Mathlib 的约数幂和取指数 1，函数迭代次数取 k。",
+      "hypotheses": "n 逐个取所有整数 n≥2，k 取正整数。Lean 使用满足 1<n 的自然数起点，并在趋向无穷的自然数索引上求极限。",
+      "reviewer": "site-review-IkF5BLw--endvJYlazZPjUMN1UKjE_42-Wd9uGzOZUQ",
+      "scope": "本次覆盖 1980 年第 81 页的单独根极限问句及其 1990 年 (iii) 重述。同页其他迭代与 1990 年 (i)、(ii)、(iv)–(vi) 各有独立结论。",
+      "source_statement": "1980 年专著第 9 节印本第 81 页直接问 σₖ(n) 的 1/k 次幂是否趋于无穷。1990 年 Analytic Number Theory 印本第 169 页 (iii) 明写 “for every n > 1”。"
+    },
+    "dependencies": "固定 Mathlib 源码给出 sigma、Nat.iterate 和实幂与滤子语义所需的标准定义。固定 Formal Conjectures 命题用于比对表达，冻结稿按服务端 proposition 模式加上 import Mathlib 与闭合 Prop 定义。",
+    "domains": "轨道及步数用自然数。n≥2 的整数域与 Lean 的 1<n 自然数域对应。根和阈值位于实数域。",
+    "nonvacuity": "起点 2 合法，初始轨道是 2、3、4、7。由于 m≥2 时 σ(m)≥m+1，对每个合法起点都可无限迭代。实际研究要求是任意指数底数最终被超过。",
+    "preparer": "site-publication-bd67b4ce76411e005762dcee07ea206f710dd679",
+    "reviewer": "site-review-IkF5BLw--endvJYlazZPjUMN1UKjE_42-Wd9uGzOZUQ",
+    "source_sha256": "2a122e1845303295dba91e2957d95c17c277d41134e281ecddc568f68f966688",
+    "target_digest": "03d460a57a1007959458309e7405fd3338d740ce1b55c11f6c12d542338c8827"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Paul Erdős",
+      "Ronald L. Graham"
+    ],
+    "locator": "1980 monograph, §9, printed p. 81, the standalone question on the root growth of the iterated sum of divisors. The 1990 restatement is statement (iii), printed p. 169.",
+    "path": "README.md",
+    "prior_credit": "Erdős and Graham posed the question in the 1980 monograph. Erdős, Granville, Pomerance and Spiro explicitly stated the starting domain in 1990. Cohen and te Riele supplied finite computational evidence in 1996. The Formal Conjectures Authors supplied a Lean statement.",
+    "revision": "bd67b4ce76411e005762dcee07ea206f710dd679",
+    "sha256": "2a122e1845303295dba91e2957d95c17c277d41134e281ecddc568f68f966688"
+  },
+  "source_digest": "2a122e1845303295dba91e2957d95c17c277d41134e281ecddc568f68f966688",
+  "sources": {
+    "README.md": {
+      "sha256": "2a122e1845303295dba91e2957d95c17c277d41134e281ecddc568f68f966688"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop := (\n∀ n : ℕ, 1 < n →\n  Filter.Tendsto\n    (fun k : ℕ => (((ArithmeticFunction.sigma 1)^[k] n : ℕ) : ℝ) ^ (1 / (k : ℝ)))\n    Filter.atTop Filter.atTop\n)\n",
+    "state": "preparing",
+    "target_digest": "03d460a57a1007959458309e7405fd3338d740ce1b55c11f6c12d542338c8827"
+  },
+  "target_id": "proposition"
+}
