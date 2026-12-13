@@ -9,5 +9,34 @@
   "harness_revision": "84009d86218d9cbd7ae39fa138402d8f2b212e07",
   "repository": "lean4human/L4H-20261213-085841-6763-ErdosIteratedDivisorSumSuperexponentialGrowth",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "state": "preparing",
+      "target_digest": "03d460a57a1007959458309e7405fd3338d740ce1b55c11f6c12d542338c8827",
+      "source": {
+        "revision": "6510aa5ddd1c5390cdc6321c25425d0b0db32f97",
+        "path": "README.md",
+        "sha256": "cf80930a77e6a5106a4ba873f761a1b11e2bc6a23a2ff0c0dfd34e27dfda623b",
+        "authors": [
+          "Paul Erdős",
+          "Ronald L. Graham"
+        ],
+        "locator": "1980 monograph, §9, printed p. 81, the standalone question on the root growth of the iterated sum of divisors. The 1990 restatement is statement (iii), printed p. 169.",
+        "prior_credit": "Erdős and Graham posed the question in the 1980 monograph. Erdős, Granville, Pomerance and Spiro explicitly stated the starting domain in 1990. Cohen and te Riele supplied finite computational evidence in 1996. The Formal Conjectures Authors supplied a Lean statement."
+      },
+      "reading": {
+        "en": {
+          "statement": "Let $\\sigma(m)=\\sum_{d\\mid m}d$ be the sum of the positive divisors of $m$. Starting at $n$, let $\\sigma_1(n)=\\sigma(n)$ and $\\sigma_k(n)=\\sigma(\\sigma_{k-1}(n))$ for $k\\ge 2$.\n\nFor every integer $n\\ge 2$, is it true that\n$$\\lim_{k\\to\\infty}\\bigl(\\sigma_k(n)\\bigr)^{1/k}=+\\infty?$$",
+          "title": "Erdős Problem 410 on the growth of iterated divisor sums",
+          "value": "This question asks whether the divisor-sum orbit from each starting integer greater than one eventually outgrows every fixed exponential rate."
+        },
+        "zh": {
+          "statement": "设 $\\sigma(m)=\\sum_{d\\mid m}d$ 为 $m$ 的所有正约数之和。从 $n$ 出发，令 $\\sigma_1(n)=\\sigma(n)$，并在 $k\\ge 2$ 时令 $\\sigma_k(n)=\\sigma(\\sigma_{k-1}(n))$。\n\n对每个整数 $n\\ge 2$，是否都有\n$$\\lim_{k\\to\\infty}\\bigl(\\sigma_k(n)\\bigr)^{1/k}=+\\infty?$$",
+          "title": "约数和迭代的增长速度（Erdős 第 410 题）",
+          "value": "这道题问从每个大于一的整数出发，反复取正约数之和所得的轨道，是否最终超过每一种固定底数的指数增长率。"
+        }
+      }
+    }
+  }
 }
